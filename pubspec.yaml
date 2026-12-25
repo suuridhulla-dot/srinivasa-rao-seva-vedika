@@ -1,42 +1,23 @@
 
-name: Build Srinivasa Rao Seva Vedika APK
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
+name: srinivasa_rao_seva_vedika
+description: Sri Srinivasa Rao Seva Vedika Flutter app
+publish_to: 'none'
+version: 1.0.0+1
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+environment:
+  sdk: '>=3.3.0 <4.0.0'
 
-    steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1
+  supabase_flutter: ^2.8.0
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
 
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-
-      - name: Generate Android and iOS folders
-        run: flutter create --platforms=android,ios --org com.srinivasarao.sevavedika .
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Build Android APK
-        run: flutter build apk --release
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Srinivasa-Rao-Seva-Vedika-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+flutter:
+  uses-material-design: true
