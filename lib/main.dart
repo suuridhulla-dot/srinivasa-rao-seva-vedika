@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -90,7 +91,14 @@ class _ComplaintPageState extends State<ComplaintPage>{
    if(!mounted)return;
    await showDialog<void>(context:context,builder:(_)=>AlertDialog(title:const Text('మీ ఫిర్యాదు అందింది'),content:const Text('మీ సమస్యను మా బృందం పరిశీలిస్తుంది.'),actions:[TextButton(onPressed:()=>Navigator.pop(context),child:const Text('సరే'))]));
    if(mounted)Navigator.pop(context);
-  }catch(e){debugPrint('Complaint submit error: $e');if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('ఫిర్యాదు పంపలేకపోయాం: $e')));}
+  }catch(e){
+   debugPrint('Complaint submit error: $e');
+   final raw=e.toString();
+   final message=(e is SocketException || raw.contains('Failed host lookup') || raw.contains('No address associated with hostname'))
+    ? 'ఇంటర్నెట్ DNS కనెక్షన్ అందుబాటులో లేదు. Wi-Fi లేదా మొబైల్ డేటా మార్చి మళ్లీ ప్రయత్నించండి.'
+    : (e is PostgrestException ? 'డేటాబేస్ లోపం: ${e.message}' : 'ఫిర్యాదు పంపలేకపోయాం. కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.');
+   if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(message)));
+  }
   finally{if(mounted)setState(()=>busy=false);}
  }
  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('సమస్య / ఫిర్యాదు నమోదు')),body:ListView(padding:const EdgeInsets.all(18),children:[
