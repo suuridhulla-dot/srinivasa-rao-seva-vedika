@@ -334,7 +334,7 @@ class HomePage extends StatelessWidget {
         sliver: SliverGrid.count(
           crossAxisCount: 2, mainAxisSpacing: 13, crossAxisSpacing: 13, childAspectRatio: 1.08,
           children: [
-            Tile(icon: Icons.campaign_rounded, title: 'తాజా వార్తలు', sub: 'ప్రకటనలు & సమాచారం', tap: () => _msg(context, 'వార్తల విభాగం త్వరలో అందుబాటులోకి వస్తుంది.')),
+            Tile(icon: Icons.campaign_rounded, title: 'తాజా వార్తలు', sub: 'ప్రకటనలు & సమాచారం', tap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AnnouncementsPage()))),
             Tile(icon: Icons.volunteer_activism_rounded, title: 'సేవా కార్యక్రమాలు', sub: 'ప్రజా సేవా వివరాలు', tap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ServicesPage()))),
             Tile(icon: Icons.assignment_outlined, title: 'సహాయ అభ్యర్థన', sub: 'మీ అవసరాన్ని తెలియజేయండి', tap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HelpRequestPage()))),
             Tile(icon: Icons.track_changes_rounded, title: 'అభ్యర్థన స్థితి', sub: 'మీ దరఖాస్తు వివరాలు', tap: () => _msg(context, 'ట్రాకింగ్ విభాగం తదుపరి దశలో జోడిస్తాము.')),
@@ -346,6 +346,42 @@ class HomePage extends StatelessWidget {
         ),
       ),
     ],
+  );
+}
+
+class AnnouncementsPage extends StatefulWidget {
+  const AnnouncementsPage({super.key});
+  @override
+  State<AnnouncementsPage> createState() => _AnnouncementsPageState();
+}
+class _AnnouncementsPageState extends State<AnnouncementsPage> {
+  List<dynamic> items = [];
+  bool loading = true;
+  @override
+  void initState() { super.initState(); load(); }
+  Future<void> load() async {
+    try {
+      items = await db!.from('announcements').select().eq('published', true).order('created_at', ascending: false);
+    } catch (_) {}
+    if (mounted) setState(() => loading = false);
+  }
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('తాజా వార్తలు & ప్రకటనలు')),
+    body: loading ? const Center(child: CircularProgressIndicator())
+      : items.isEmpty ? const Center(child: Text('ప్రస్తుతం ప్రకటనలు లేవు.'))
+      : RefreshIndicator(onRefresh: load, child: ListView.builder(
+        padding: const EdgeInsets.all(14), itemCount: items.length,
+        itemBuilder: (context, index) {
+          final item = items[index];
+          return Card(margin: const EdgeInsets.only(bottom: 12), child: Padding(
+            padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [const Icon(Icons.campaign, color: saffron), const SizedBox(width: 8), Expanded(child: Text(item['title'] ?? '', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold)))]),
+              const SizedBox(height: 10), Text(item['body'] ?? '', style: const TextStyle(height: 1.6)),
+            ]),
+          ));
+        },
+      )),
   );
 }
 
@@ -401,9 +437,39 @@ class _AdminPageState extends State<AdminPage> {
     await db!.from('help_requests').update({'status': status}).eq('id', id);
     await load();
   }
+  Future<void> addAnnouncement() async {
+    final title = TextEditingController();
+    final body = TextEditingController();
+    final saved = await showDialog<bool>(context: context, builder: (context) => AlertDialog(
+      title: const Text('కొత్త ప్రకటన'),
+      content: SizedBox(width: 420, child: Column(mainAxisSize: MainAxisSize.min, children: [
+        TextField(controller: title, decoration: const InputDecoration(labelText: 'శీర్షిక')),
+        const SizedBox(height: 10),
+        TextField(controller: body, minLines: 3, maxLines: 5, decoration: const InputDecoration(labelText: 'వివరాలు')),
+      ])),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('రద్దు')),
+        FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('ప్రచురించు')),
+      ],
+    ));
+    if (saved == true && title.text.trim().isNotEmpty && body.text.trim().isNotEmpty) {
+      try {
+        await db!.from('announcements').insert({
+          'title': title.text.trim(), 'body': body.text.trim(),
+          'created_by': db!.auth.currentUser!.id, 'published': true,
+        });
+        if (mounted) _msg(context, 'ప్రకటన ప్రచురించబడింది.');
+      } catch (e) { if (mounted) _msg(context, 'ప్రచురించలేకపోయాం: $e'); }
+    }
+    title.dispose(); body.dispose();
+  }
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Admin Panel')),
+    floatingActionButton: FloatingActionButton.extended(
+      onPressed: addAnnouncement, backgroundColor: saffron,
+      icon: const Icon(Icons.add), label: const Text('ప్రకటన జోడించండి'),
+    ),
     body: loading ? const Center(child: CircularProgressIndicator()) : ListView(padding: const EdgeInsets.all(14), children: [
       const Text('సహాయ అభ్యర్థనల నిర్వహణ', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
       if (requests.isEmpty) const Padding(padding: EdgeInsets.all(20), child: Text('ప్రస్తుతం అభ్యర్థనలు లేవు.')),
