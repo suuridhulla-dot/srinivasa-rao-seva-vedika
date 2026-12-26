@@ -18,3 +18,7 @@ drop policy if exists "Public can read published announcements" on public.announ
 create policy "Public can read published announcements"
 on public.announcements for select to anon, authenticated
 using (published = true);
+
+-- Ensure the public app's anonymous client has SQL permission to submit complaints.
+grant insert on table public.help_requests to anon, authenticated;
+grant usage, select on sequence public.help_requests_id_seq to anon, authenticated;
