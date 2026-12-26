@@ -118,7 +118,12 @@ class _LoginPageState extends State<LoginPage> {
     try {
       await db!.auth.signInWithOtp(phone: e164);
       setState(() => sent = true);
-    } catch (e) { setState(() => error = 'OTP పంపలేకపోయాం: $e'); }
+    } catch (e) {
+      final message = e.toString();
+      setState(() => error = message.contains('Failed host lookup') || message.contains('SocketException')
+          ? 'సర్వర్‌కు కనెక్షన్ రావడం లేదు. ఇంటర్నెట్ కనెక్షన్ మార్చి మళ్లీ ప్రయత్నించండి.'
+          : 'OTP పంపలేకపోయాం: $e');
+    }
     finally { if (mounted) setState(() => busy = false); }
   }
 
