@@ -139,31 +139,72 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(child: Center(child: SingleChildScrollView(padding: const EdgeInsets.all(24), child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const CircleAvatar(radius: 38, backgroundColor: Color(0xFFFFE9D8), child: Icon(Icons.volunteer_activism, color: saffron, size: 38)),
-        const SizedBox(height: 18),
-        const Text('శ్రీనివాసరావు సేవా వేదిక', textAlign: TextAlign.center, style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold, color: saffronDark)),
-        const SizedBox(height: 8),
-        const Text('మొబైల్ OTP ద్వారా ప్రవేశించండి', textAlign: TextAlign.center),
-        const SizedBox(height: 28),
-        TextField(controller: phone, keyboardType: TextInputType.phone, maxLength: 10, decoration: const InputDecoration(labelText: 'మొబైల్ నంబర్', prefixText: '+91 ')),
-        if (sent) ...[
-          const SizedBox(height: 12),
-          TextField(controller: otp, keyboardType: TextInputType.number, maxLength: 6, decoration: const InputDecoration(labelText: 'OTP నమోదు చేయండి')),
-        ],
-        if (error.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(error, style: const TextStyle(color: Colors.red))),
-        const SizedBox(height: 18),
-        FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: saffron, padding: const EdgeInsets.symmetric(vertical: 15)),
-          onPressed: busy ? null : (sent ? verify : sendOtp),
-          child: Text(busy ? 'దయచేసి వేచి ఉండండి…' : (sent ? 'OTP ధృవీకరించండి' : 'OTP పంపండి')),
+    body: Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter, end: Alignment.bottomCenter,
+          colors: [Color(0xFFFFF0DF), Color(0xFFFFFBF6), Colors.white],
         ),
-        if (sent) TextButton(onPressed: busy ? null : sendOtp, child: const Text('మళ్లీ OTP పంపండి')),
-        const SizedBox(height: 8),
-        const Text('మీ మొబైల్ నంబర్‌ను ధృవీకరణ కోసం మాత్రమే ఉపయోగిస్తాము.', textAlign: TextAlign.center, style: TextStyle(fontSize: 11, color: Colors.black54)),
-      ],
-    )))),
+      ),
+      child: SafeArea(child: Center(child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(22, 28, 22, 24),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Container(
+            padding: const EdgeInsets.all(22),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(colors: [saffron, saffronDark]),
+              borderRadius: BorderRadius.circular(28),
+              boxShadow: [BoxShadow(color: saffron.withOpacity(.22), blurRadius: 22, offset: const Offset(0, 10))],
+            ),
+            child: Column(children: [
+              const CircleAvatar(radius: 42, backgroundColor: Colors.white, child: Icon(Icons.volunteer_activism, color: saffron, size: 42)),
+              const SizedBox(height: 16),
+              const Text('శ్రీనివాసరావు సేవా వేదిక', textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800, color: Colors.white)),
+              const SizedBox(height: 7),
+              const Text('ప్రజల కోసం… ప్రజలతో కలిసి…', textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 14, color: Colors.white70)),
+            ]),
+          ),
+          const SizedBox(height: 28),
+          const Text('స్వాగతం', textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold, color: saffronDark)),
+          const SizedBox(height: 6),
+          const Text('మీ మొబైల్ నంబర్‌తో సురక్షితంగా ప్రవేశించండి',
+            textAlign: TextAlign.center, style: TextStyle(color: Colors.black54)),
+          const SizedBox(height: 24),
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: const Color(0xFFF0DDC8)),
+              boxShadow: [BoxShadow(color: Colors.brown.withOpacity(.06), blurRadius: 18, offset: const Offset(0, 6))]),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              TextField(controller: phone, keyboardType: TextInputType.phone, maxLength: 10,
+                decoration: const InputDecoration(labelText: 'మొబైల్ నంబర్', prefixText: '+91 ', counterText: '',
+                  prefixIcon: Icon(Icons.phone_android, color: saffron))),
+              if (sent) ...[
+                const SizedBox(height: 14),
+                TextField(controller: otp, keyboardType: TextInputType.number, maxLength: 6,
+                  decoration: const InputDecoration(labelText: 'OTP నమోదు చేయండి', prefixIcon: Icon(Icons.lock_outline, color: saffron))),
+              ],
+              if (error.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 10),
+                child: Text(error, style: const TextStyle(color: Colors.red))),
+              const SizedBox(height: 18),
+              SizedBox(height: 54, child: FilledButton(
+                onPressed: busy ? null : (sent ? verify : sendOtp),
+                style: FilledButton.styleFrom(backgroundColor: saffron, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+                child: Text(busy ? 'దయచేసి వేచి ఉండండి…' : (sent ? 'OTP ధృవీకరించండి' : 'OTP పంపండి'),
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              )),
+              if (sent) Center(child: TextButton(onPressed: busy ? null : sendOtp, child: const Text('మళ్లీ OTP పంపండి'))),
+            ]),
+          ),
+          const SizedBox(height: 18),
+          const Text('మీ వివరాలు సురక్షితంగా ఉంటాయి', textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 12, color: Colors.black45)),
+        ]),
+      ))),
+    ),
   );
 }
 
