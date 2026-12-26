@@ -90,7 +90,7 @@ class _ComplaintPageState extends State<ComplaintPage>{
    if(!mounted)return;
    await showDialog<void>(context:context,builder:(_)=>AlertDialog(title:const Text('మీ ఫిర్యాదు అందింది'),content:const Text('మీ సమస్యను మా బృందం పరిశీలిస్తుంది.'),actions:[TextButton(onPressed:()=>Navigator.pop(context),child:const Text('సరే'))]));
    if(mounted)Navigator.pop(context);
-  }catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('సమస్య పంపలేకపోయాం. ఇంటర్నెట్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.')));}
+  }catch(e){debugPrint('Complaint submit error: $e');if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('ఫిర్యాదు పంపలేకపోయాం: $e')));}
   finally{if(mounted)setState(()=>busy=false);}
  }
  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('సమస్య / ఫిర్యాదు నమోదు')),body:ListView(padding:const EdgeInsets.all(18),children:[
