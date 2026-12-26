@@ -275,62 +275,78 @@ class _HomeShellState extends State<HomeShell> {
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
+
   @override
-  Widget build(BuildContext context) => CustomScrollView(slivers: [
-    SliverToBoxAdapter(child: Container(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF9D3D08), Color(0xFFD66A12), Color(0xFF7A2B08)]),
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Container(width: 48, height: 48, decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(15)),
-            child: const Icon(Icons.volunteer_activism, color: saffron, size: 29)),
-          const SizedBox(width: 12),
-          const Expanded(child: Text('శ్రీనివాసరావు\nసేవా వేదిక', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18, height: 1.25))),
-          IconButton(onPressed: () => _msg(context, 'ప్రస్తుతం కొత్త నోటిఫికేషన్లు లేవు.'), icon: const Icon(Icons.notifications_outlined, color: Colors.white)),
-        ]),
-        const SizedBox(height: 24),
-        Container(
-          width: double.infinity, padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(color: Colors.white.withOpacity(.13), borderRadius: BorderRadius.circular(22), border: Border.all(color: Colors.white24)),
+  Widget build(BuildContext context) => CustomScrollView(
+    slivers: [
+      SliverToBoxAdapter(
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft, end: Alignment.bottomRight,
+              colors: [Color(0xFF762B08), Color(0xFFB65312), Color(0xFFE18A27)],
+            ),
+            borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
+          ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('ప్రజల కోసం…', style: TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w800)),
-            const Text('ప్రజలతో కలిసి…', style: TextStyle(color: Color(0xFFFFE5C3), fontSize: 21, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            const Text('సేవే మన లక్ష్యం · సమాజమే మన కుటుంబం', style: TextStyle(color: Colors.white, fontSize: 13)),
-            const SizedBox(height: 16),
+            Row(children: [
+              Container(
+                width: 54, height: 54,
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(17)),
+                child: const Icon(Icons.volunteer_activism, color: saffronDark, size: 32),
+              ),
+              const SizedBox(width: 12),
+              const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('శ్రీనివాసరావు', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 19)),
+                Text('సేవా వేదిక', style: TextStyle(color: Color(0xFFFFE2BD), fontSize: 14, fontWeight: FontWeight.w600)),
+              ])),
+              IconButton(
+                onPressed: () => _msg(context, 'కొత్త నోటిఫికేషన్లు లేవు.'),
+                icon: const Icon(Icons.notifications_none_rounded, color: Colors.white, size: 28),
+              ),
+            ]),
+            const SizedBox(height: 26),
+            const Text('ప్రజల కోసం…', style: TextStyle(color: Colors.white, fontSize: 29, fontWeight: FontWeight.w900)),
+            const Text('ప్రజలతో కలిసి…', style: TextStyle(color: Color(0xFFFFE5C2), fontSize: 23, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 9),
+            const Text('సేవే మన లక్ష్యం  •  సమాజమే మన కుటుంబం', style: TextStyle(color: Colors.white, fontSize: 13)),
+            const SizedBox(height: 20),
             SizedBox(width: double.infinity, child: FilledButton.icon(
               onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HelpRequestPage())),
-              icon: const Icon(Icons.volunteer_activism), label: const Text('సహాయం కోరండి'),
-              style: FilledButton.styleFrom(backgroundColor: const Color(0xFFFFE6C8), foregroundColor: saffronDark, padding: const EdgeInsets.symmetric(vertical: 13)),
+              icon: const Icon(Icons.add_circle_outline),
+              label: const Text('సహాయం / సమస్య నమోదు చేయండి'),
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFFFFE9CF), foregroundColor: saffronDark,
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              ),
             )),
           ]),
         ),
-      ]),
-    )),
-    const SliverToBoxAdapter(child: Padding(
-      padding: EdgeInsets.fromLTRB(18, 22, 18, 12),
-      child: Row(children: [
-        Expanded(child: Text('ముఖ్యమైన విభాగాలు', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: ink))),
-        Text('సేవ • సహాయం', style: TextStyle(fontSize: 12, color: saffronDark)),
-      ]),
-    )),
-    SliverPadding(padding: const EdgeInsets.fromLTRB(14, 0, 14, 24), sliver: SliverGrid.count(
-      crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 1.12,
-      children: [
-        Tile(icon: Icons.campaign_outlined, title: 'తాజా వార్తలు', sub: 'ప్రకటనలు & సమాచారం', tap: () => _msg(context, 'తాజా వార్తలు త్వరలో జోడిస్తాము.')),
-        Tile(icon: Icons.favorite_outline, title: 'సేవా కార్యక్రమాలు', sub: 'ప్రజా సేవా వివరాలు', tap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ServicesPage()))),
-        Tile(icon: Icons.edit_note, title: 'సమస్య నమోదు', sub: 'మీ సమస్య తెలియజేయండి', tap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HelpRequestPage()))),
-        Tile(icon: Icons.track_changes, title: 'అభ్యర్థన ట్రాకింగ్', sub: 'సహాయం స్థితి', tap: () => _msg(context, 'అభ్యర్థన ట్రాకింగ్ త్వరలో అందుబాటులోకి వస్తుంది.')),
-        Tile(icon: Icons.photo_library_outlined, title: 'ఫోటో గ్యాలరీ', sub: 'కార్యక్రమాల చిత్రాలు', tap: () => _msg(context, 'నిర్వాహకులు జోడించిన ఫోటోలు ఇక్కడ కనిపిస్తాయి.')),
-        Tile(icon: Icons.play_circle_outline, title: 'వీడియోలు', sub: 'కార్యక్రమాల వీడియోలు', tap: () => _msg(context, 'వీడియోలు త్వరలో జోడిస్తాము.')),
-        Tile(icon: Icons.menu_book_outlined, title: 'అభినందన గ్రంథం', sub: 'డిజిటల్ పుస్తకం', tap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BookPage()))),
-        Tile(icon: Icons.people_outline, title: 'రామసేన సభ్యత్వం', sub: 'సభ్యుల వివరాలు', tap: () => _msg(context, 'సభ్యత్వ వివరాలు త్వరలో జోడిస్తాము.')),
-      ],
-    )),
-  ]);
+      ),
+      const SliverToBoxAdapter(child: Padding(
+        padding: EdgeInsets.fromLTRB(18, 23, 18, 13),
+        child: Text('ముఖ్యమైన విభాగాలు', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: ink)),
+      )),
+      SliverPadding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 26),
+        sliver: SliverGrid.count(
+          crossAxisCount: 2, mainAxisSpacing: 13, crossAxisSpacing: 13, childAspectRatio: 1.08,
+          children: [
+            Tile(icon: Icons.campaign_rounded, title: 'తాజా వార్తలు', sub: 'ప్రకటనలు & సమాచారం', tap: () => _msg(context, 'వార్తల విభాగం త్వరలో అందుబాటులోకి వస్తుంది.')),
+            Tile(icon: Icons.volunteer_activism_rounded, title: 'సేవా కార్యక్రమాలు', sub: 'ప్రజా సేవా వివరాలు', tap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ServicesPage()))),
+            Tile(icon: Icons.assignment_outlined, title: 'సహాయ అభ్యర్థన', sub: 'మీ అవసరాన్ని తెలియజేయండి', tap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HelpRequestPage()))),
+            Tile(icon: Icons.track_changes_rounded, title: 'అభ్యర్థన స్థితి', sub: 'మీ దరఖాస్తు వివరాలు', tap: () => _msg(context, 'ట్రాకింగ్ విభాగం తదుపరి దశలో జోడిస్తాము.')),
+            Tile(icon: Icons.photo_library_outlined, title: 'ఫోటో గ్యాలరీ', sub: 'కార్యక్రమాల చిత్రాలు', tap: () => _msg(context, 'ఫోటో గ్యాలరీ త్వరలో అందుబాటులోకి వస్తుంది.')),
+            Tile(icon: Icons.play_circle_outline_rounded, title: 'వీడియోలు', sub: 'కార్యక్రమాల వీడియోలు', tap: () => _msg(context, 'వీడియోల విభాగం త్వరలో అందుబాటులోకి వస్తుంది.')),
+            Tile(icon: Icons.menu_book_rounded, title: 'అభినందన గ్రంథం', sub: 'డిజిటల్ పుస్తకం', tap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BookPage()))),
+            Tile(icon: Icons.groups_rounded, title: 'రామసేన సభ్యత్వం', sub: 'సభ్యుల వివరాలు', tap: () => _msg(context, 'సభ్యత్వ నమోదు తదుపరి దశలో జోడిస్తాము.')),
+          ],
+        ),
+      ),
+    ],
+  );
 }
 
 class ProfilePage extends StatefulWidget {
