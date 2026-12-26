@@ -96,4 +96,3 @@ class HelpPage extends StatelessWidget{const HelpPage({super.key});@override Wid
  const Icon(Icons.handshake_outlined,size:56,color:saffron),const SizedBox(height:14),const Text('మీ సమస్యను మాకు తెలియజేయండి',textAlign:TextAlign.center,style:TextStyle(fontSize:21,fontWeight:FontWeight.bold)),
  const SizedBox(height:12),const Text('Login లేదా OTP అవసరం లేదు. పేరు, ఫోన్ నంబర్, ప్రాంతం, వీధి పేరు, సమస్య వివరాలు నమోదు చేస్తే సరిపోతుంది.',textAlign:TextAlign.center),const SizedBox(height:20),
  FilledButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const ComplaintPage())),icon:const Icon(Icons.edit_note),label:const Text('ఫిర్యాదు నమోదు చేయండి'),style:FilledButton.styleFrom(backgroundColor:saffron))]))));}
-}
