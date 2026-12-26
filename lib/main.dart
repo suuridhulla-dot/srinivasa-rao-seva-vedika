@@ -37,7 +37,8 @@ class HomePage extends StatelessWidget{
  @override Widget build(BuildContext context)=>ListView(padding:EdgeInsets.zero,children:[
   Container(padding:const EdgeInsets.fromLTRB(20,30,20,26),decoration:const BoxDecoration(gradient:LinearGradient(colors:[dark,saffron,Color(0xFFE18A27)]),borderRadius:BorderRadius.vertical(bottom:Radius.circular(30))),
    child:Column(children:[
-    const Icon(Icons.volunteer_activism,color:Colors.white,size:62),const SizedBox(height:12),
+    ClipRRect(borderRadius:BorderRadius.circular(22),child:Image.asset('assets/ramasena_app_icon.jpg',width:116,height:116,fit:BoxFit.cover)),
+    const SizedBox(height:12),
     const Text('శ్రీనివాసరావు సేవా వేదిక',textAlign:TextAlign.center,style:TextStyle(color:Colors.white,fontSize:24,fontWeight:FontWeight.w900)),
     const SizedBox(height:8),const Text('ప్రజల కోసం… ప్రజలతో కలిసి…',style:TextStyle(color:Colors.white70)),const SizedBox(height:24),
     SizedBox(width:double.infinity,child:FilledButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const ComplaintPage())),
@@ -97,3 +98,4 @@ class HelpPage extends StatelessWidget{const HelpPage({super.key});@override Wid
  const Icon(Icons.handshake_outlined,size:56,color:saffron),const SizedBox(height:14),const Text('మీ సమస్యను మాకు తెలియజేయండి',textAlign:TextAlign.center,style:TextStyle(fontSize:21,fontWeight:FontWeight.bold)),
  const SizedBox(height:12),const Text('Login లేదా OTP అవసరం లేదు. పేరు, ఫోన్ నంబర్, ప్రాంతం, వీధి పేరు, సమస్య వివరాలు నమోదు చేస్తే సరిపోతుంది.',textAlign:TextAlign.center),const SizedBox(height:20),
  FilledButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const ComplaintPage())),icon:const Icon(Icons.edit_note),label:const Text('ఫిర్యాదు నమోదు చేయండి'),style:FilledButton.styleFrom(backgroundColor:saffron))]))));}
+}
