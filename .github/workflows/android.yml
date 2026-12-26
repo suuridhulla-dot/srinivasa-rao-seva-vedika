@@ -1,6 +1,5 @@
 
 name: Build Srinivasa Rao Seva Vedika APK
-
 on:
   workflow_dispatch:
   push:
