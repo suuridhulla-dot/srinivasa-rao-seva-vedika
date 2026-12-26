@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -19,8 +20,29 @@ class SevaApp extends StatelessWidget {
    theme:t.copyWith(scaffoldBackgroundColor:const Color(0xFFFFFBF6),textTheme:GoogleFonts.notoSansTeluguTextTheme(t.textTheme),
     appBarTheme:const AppBarTheme(backgroundColor:saffron,foregroundColor:Colors.white),
     inputDecorationTheme:InputDecorationTheme(filled:true,fillColor:Colors.white,border:OutlineInputBorder(borderRadius:BorderRadius.circular(14)))),
-   home:const MainPage());
+   home:const SplashPage());
  }
+}
+class SplashPage extends StatefulWidget {
+ const SplashPage({super.key});
+ @override State<SplashPage> createState()=>_SplashPageState();
+}
+class _SplashPageState extends State<SplashPage> {
+ @override void initState(){super.initState();Timer(const Duration(seconds:3),(){if(mounted)Navigator.of(context).pushReplacement(MaterialPageRoute(builder:(_)=>const MainPage()));});}
+ @override Widget build(BuildContext context)=>Scaffold(
+  body:Container(width:double.infinity,height:double.infinity,
+   decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[dark,saffron,Color(0xFFE18A27)])),
+   child:SafeArea(child:Center(child:Column(mainAxisSize:MainAxisSize.min,children:[
+    Container(width:190,height:190,decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(32),boxShadow:[BoxShadow(color:Colors.black.withOpacity(.18),blurRadius:18,offset:const Offset(0,8))]),padding:const EdgeInsets.all(8),
+     child:ClipRRect(borderRadius:BorderRadius.circular(25),child:Image.asset('assets/ramasena_app_icon.jpg',fit:BoxFit.cover))),
+    const SizedBox(height:24),
+    const Text('శ్రీనివాసరావు సేవా వేదిక',textAlign:TextAlign.center,style:TextStyle(color:Colors.white,fontSize:25,fontWeight:FontWeight.w900)),
+    const SizedBox(height:10),
+    const Text('ప్రజల కోసం… ప్రజలతో కలిసి…',style:TextStyle(color:Colors.white70,fontSize:16)),
+    const SizedBox(height:30),
+    const SizedBox(width:26,height:26,child:CircularProgressIndicator(color:Colors.white,strokeWidth:2.5))
+   ]))))
+ );
 }
 class MainPage extends StatefulWidget {const MainPage({super.key}); @override State<MainPage> createState()=>_MainPageState();}
 class _MainPageState extends State<MainPage>{
