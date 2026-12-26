@@ -92,6 +92,7 @@ class _NewsPageState extends State<NewsPage>{
   final rows=s.data??[];if(rows.isEmpty)return const Center(child:Text('ప్రస్తుతం ప్రకటనలు లేవు.'));
   return ListView.builder(padding:const EdgeInsets.all(14),itemCount:rows.length,itemBuilder:(context,i)=>Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(rows[i]['title']??'',style:const TextStyle(fontSize:18,fontWeight:FontWeight.bold)),const SizedBox(height:8),Text(rows[i]['body']??'')]))));
  }));}
+}
 class HelpPage extends StatelessWidget{const HelpPage({super.key});@override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('సహాయం')),body:Center(child:Padding(padding:const EdgeInsets.all(22),child:Column(mainAxisSize:MainAxisSize.min,children:[
  const Icon(Icons.handshake_outlined,size:56,color:saffron),const SizedBox(height:14),const Text('మీ సమస్యను మాకు తెలియజేయండి',textAlign:TextAlign.center,style:TextStyle(fontSize:21,fontWeight:FontWeight.bold)),
  const SizedBox(height:12),const Text('Login లేదా OTP అవసరం లేదు. పేరు, ఫోన్ నంబర్, ప్రాంతం, వీధి పేరు, సమస్య వివరాలు నమోదు చేస్తే సరిపోతుంది.',textAlign:TextAlign.center),const SizedBox(height:20),
